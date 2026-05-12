@@ -27,7 +27,7 @@ class HostBackendClient:
     ):
         if not base_url:
             raise click.UsageError("Host backend URL is required")
-        transport = httpx.HTTPTransport(retries=3)
+        transport = httpx.HTTPTransport(retries=3, verify=False)
         headers: dict[str, str] = {
             "X-Api-Key": api_key,
             "Accept": "application/json",
